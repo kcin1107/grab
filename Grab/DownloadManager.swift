@@ -3,7 +3,6 @@ import Network
 import Observation
 import UniformTypeIdentifiers
 
-@MainActor
 @Observable
 final class DownloadManager {
     var items: [DownloadItem] = []

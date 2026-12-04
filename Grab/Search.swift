@@ -13,7 +13,6 @@ struct SearchResult: Identifiable, Equatable {
 }
 
 /// Searching YouTube (videos) or YouTube Music (songs) from the link field.
-@MainActor
 @Observable
 final class SearchSession: Identifiable {
     enum Kind: String, CaseIterable, Identifiable {
@@ -58,7 +57,7 @@ final class SearchSession: Identifiable {
     }
 }
 
-enum Searching {
+nonisolated enum Searching {
     static let count = 15
 
     /// The YouTube Music page of song results for a search.

@@ -2,7 +2,6 @@ import Foundation
 import Observation
 
 /// Owns the app's long-lived state: the download queue and the yt-dlp and helper tool updaters.
-@MainActor
 @Observable
 final class AppModel {
     let manager = DownloadManager()

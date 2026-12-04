@@ -3,7 +3,6 @@ import SwiftUI
 
 /// The few things SwiftUI has no equivalent for (yet): Finder, the Dock, the pasteboard, system sounds
 /// and file icons. Every other file talks to AppKit through here.
-@MainActor
 enum MacPlatform {
     /// Opens a file in its default app, or a web link in the browser. For code outside a view,
     /// where `openURL` from the environment isn't available.

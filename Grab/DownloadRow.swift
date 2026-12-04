@@ -297,7 +297,7 @@ private struct FileDrag: ViewModifier {
     }
 }
 
-enum Format {
+nonisolated enum Format {
     static func bytes(_ count: Int64) -> String {
         count.formatted(.byteCount(style: .file))
     }

@@ -2,7 +2,6 @@ import SwiftUI
 
 /// The rows selected in the download list, and what can be done to them. Published with
 /// `.focusedValue` so the Downloads menu acts on the same rows as the context menu.
-@MainActor
 struct DownloadSelection {
     let manager: DownloadManager
     let items: [DownloadItem]

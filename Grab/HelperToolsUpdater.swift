@@ -6,7 +6,6 @@ import Observation
 ///   for merging video and converting audio;
 /// - Deno from its official GitHub releases, which yt-dlp needs to solve YouTube's JavaScript checks.
 /// yt-dlp finds all of them through PATH.
-@MainActor
 @Observable
 final class HelperToolsUpdater {
     var status: Updater.Status = .idle
@@ -103,10 +102,10 @@ final class HelperToolsUpdater {
 
     // MARK: - ffmpeg
 
-    private final class StopRedirects: NSObject, URLSessionTaskDelegate {
-        func urlSession(_ session: URLSession, task: URLSessionTask,
-                        willPerformHTTPRedirection response: HTTPURLResponse,
-                        newRequest request: URLRequest) async -> URLRequest? { nil }
+    private nonisolated final class StopRedirects: NSObject, URLSessionTaskDelegate {
+        @concurrent func urlSession(_ session: URLSession, task: URLSessionTask,
+                                    willPerformHTTPRedirection response: HTTPURLResponse,
+                                    newRequest request: URLRequest) async -> URLRequest? { nil }
     }
 
     /// Returns true if it installed something.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A part of a video to download, in seconds. `end == nil` means until the end.
-struct ClipRange: Codable, Equatable {
+nonisolated struct ClipRange: Codable, Equatable {
     var start: Double
     var end: Double?
 

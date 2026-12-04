@@ -3,7 +3,7 @@ import Foundation
 // MARK: - File names
 
 /// How downloaded files are named. Built as yt-dlp output templates (without the extension).
-enum FileNaming: String, CaseIterable, Identifiable {
+nonisolated enum FileNaming: String, CaseIterable, Identifiable {
     case automatic, title, artistTitle, titleYear, channelTitle, custom
 
     var id: String { rawValue }
@@ -87,7 +87,7 @@ enum FileNaming: String, CaseIterable, Identifiable {
 
 // MARK: - Folders
 
-enum Folders {
+nonisolated enum Folders {
     /// A safe folder name: no separators or leading dots, not too long.
     static func sanitize(_ name: String) -> String {
         var cleaned = name
@@ -102,7 +102,7 @@ enum Folders {
 
 // MARK: - Same link?
 
-extension Links {
+nonisolated extension Links {
     private static let trackingParameters: Set<String> = ["si", "feature", "fbclid", "gclid", "igshid", "ref", "pp", "t"]
 
     /// A key that's equal for two links to the same video or track, ignoring link style and
