@@ -140,9 +140,12 @@ final class DownloadManager {
 
     /// File → Download Links from File…: every link in the text files the user chose.
     func addLinks(fromFiles urls: [URL]) {
-        let links = urls.flatMap(Links.extract(fromFile:))
-        guard !links.isEmpty else { MacPlatform.beep(); return }
-        add(links)
+        Task {
+            var links: [String] = []
+            for url in urls { links += await Links.extract(fromFile: url) }
+            guard !links.isEmpty else { MacPlatform.beep(); return }
+            add(links)
+        }
     }
 
     // MARK: - Converting files on this Mac

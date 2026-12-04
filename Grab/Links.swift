@@ -33,8 +33,9 @@ nonisolated enum Links {
         return unique(found)
     }
 
-    /// The links in a text file, such as a list someone sent or exported.
-    static func extract(fromFile url: URL) -> [String] {
+    /// The links in a text file, such as a list someone sent or exported. Finding links in a large file
+    /// takes seconds, so this runs off the main actor.
+    @concurrent static func extract(fromFile url: URL) async -> [String] {
         guard let data = try? Data(contentsOf: url), data.count < 10_000_000 else { return [] }
         let text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
         return extract(fromText: text)

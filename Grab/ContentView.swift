@@ -59,7 +59,7 @@ struct ContentView: View {
         .searchFocused($fieldFocused)
         .onSubmit(of: .search, submit)
         .overlay { if isTargeted { dropHighlight } }
-        .dropDestination(for: DroppedItem.self) { items, _ in handle(items) }
+        .dropDestination(for: DroppedItem.self) { items, _ in Task { await handle(items) } }
         .onDropSessionUpdated { session in
             switch session.phase {
             case .entering, .active: isTargeted = true
@@ -207,16 +207,16 @@ struct ContentView: View {
         guard !fieldFocused else { return }
         let urls = MacPlatform.pasteboardURLs()
         if !urls.isEmpty {
-            paste(urls.map { .url($0) })
+            Task { await paste(urls.map { .url($0) }) }
         } else if let text = MacPlatform.pasteboardString() {
-            paste([.text(text)])
+            Task { await paste([.text(text)]) }
         } else {
             MacPlatform.beep()
         }
     }
 
     /// Paste fills the input; copied media files still open the converter.
-    private func paste(_ items: [DroppedItem]) {
+    private func paste(_ items: [DroppedItem]) async {
         var input: [String] = []
         var media: [URL] = []
         for item in items {
@@ -225,7 +225,7 @@ struct ContentView: View {
                 if Converting.isMedia(url) {
                     media.append(url)
                 } else if Converting.isText(url) {
-                    input += Links.extract(fromFile: url)
+                    input += await Links.extract(fromFile: url)
                 }
             case .url(let url):
                 input.append(url.absoluteString)
@@ -293,7 +293,7 @@ struct ContentView: View {
             Text("Paste a link above, or drop links or media files here.")
         } actions: {
             // Reading the clipboard is the user's own action, so there's no privacy prompt.
-            PasteButton(payloadType: DroppedItem.self) { items in paste(items) }
+            PasteButton(payloadType: DroppedItem.self) { items in Task { await paste(items) } }
                 .accessibilityIdentifier("pasteButton")
         }
         .frame(maxHeight: .infinity)
@@ -301,7 +301,7 @@ struct ContentView: View {
 
     /// Links (or text containing them) start downloading; text files are read for their links;
     /// videos and songs from this Mac open the convert sheet.
-    private func handle(_ items: [DroppedItem]) {
+    private func handle(_ items: [DroppedItem]) async {
         var links: [String] = []
         var media: [URL] = []
         for item in items {
@@ -310,7 +310,7 @@ struct ContentView: View {
                 if Converting.isMedia(url) {
                     media.append(url)
                 } else if Converting.isText(url) {
-                    links += Links.extract(fromFile: url)
+                    links += await Links.extract(fromFile: url)
                 }
             case .url(let url):
                 if let link = Links.validated(url.absoluteString) { links.append(link) }

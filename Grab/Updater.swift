@@ -146,7 +146,7 @@ final class Updater {
             .first { $0.count == 2 && $0[1] == "yt-dlp_macos" }?[0]
         guard let expected else { throw Failure.checksumMissing }
 
-        guard try ToolDownloads.sha256(of: tempFile) == expected.lowercased() else { throw Failure.checksumMismatch }
+        guard try await ToolDownloads.sha256(of: tempFile) == expected.lowercased() else { throw Failure.checksumMismatch }
 
         let fm = FileManager.default
         try fm.createDirectory(at: Self.directory, withIntermediateDirectories: true)
@@ -257,8 +257,9 @@ nonisolated enum ToolDownloads {
         }
     }
 
-    /// The SHA-256 of a file, as lowercase hex.
-    static func sha256(of file: URL) throws -> String {
+    /// The SHA-256 of a file, as lowercase hex. Tool downloads are 35–80 MB, so this reads and hashes
+    /// them off the main actor.
+    @concurrent static func sha256(of file: URL) async throws -> String {
         SHA256.hash(data: try Data(contentsOf: file, options: .mappedIfSafe))
             .map { String(format: "%02x", $0) }.joined()
     }

@@ -175,7 +175,7 @@ final class HelperToolsUpdater {
 
         let expected = String(decoding: sumData, as: UTF8.self)
             .split(whereSeparator: \.isWhitespace).first.map(String.init) ?? ""
-        guard !expected.isEmpty, try ToolDownloads.sha256(of: zipFile) == expected.lowercased() else { throw Failure.checksumMismatch }
+        guard !expected.isEmpty, try await ToolDownloads.sha256(of: zipFile) == expected.lowercased() else { throw Failure.checksumMismatch }
 
         let fm = FileManager.default
         let staging = fm.temporaryDirectory.appendingPathComponent("GrabTool-\(UUID().uuidString)")
@@ -184,7 +184,7 @@ final class HelperToolsUpdater {
         guard try await ToolDownloads.runs("/usr/bin/ditto", ["-x", "-k", zipFile.path, staging.path], name: "unzip") else { throw Failure.badBinary }
 
         let binary = staging.appendingPathComponent(tool)
-        guard let team = Self.signingTeams[tool], CodeSignature.isSigned(binary, byTeam: team) else { throw Failure.badSignature }
+        guard let team = Self.signingTeams[tool], await CodeSignature.isSigned(binary, byTeam: team) else { throw Failure.badSignature }
         guard try await ToolDownloads.runs(binary.path, [tool == "deno" ? "--version" : "-version"], name: tool) else { throw Failure.badBinary }
 
         try fm.createDirectory(at: Updater.directory, withIntermediateDirectories: true)
