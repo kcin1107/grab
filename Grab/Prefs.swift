@@ -1,6 +1,6 @@
 import Foundation
 
-enum Prefs {
+nonisolated enum Prefs {
     static let downloadPath = "downloadPath"
     static let kind = "kind"
     static let resolution = "resolution"

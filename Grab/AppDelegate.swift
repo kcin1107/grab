@@ -1,7 +1,6 @@
 import AppKit
 
 /// Bridges macOS termination callbacks to the queue owned by the SwiftUI app.
-@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     weak var manager: DownloadManager?
 

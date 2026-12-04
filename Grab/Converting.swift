@@ -112,7 +112,7 @@ enum Converting {
         var fps: Double?
     }
 
-    static func probe(_ file: URL, ffprobe: String) async -> MediaInfo? {
+    @concurrent static func probe(_ file: URL, ffprobe: String) async -> MediaInfo? {
         guard let output = await Tools.run(ffprobe, ["-v", "error", "-show_entries",
                            "format=duration:stream=codec_type,codec_name,bit_rate,width,height,avg_frame_rate:stream_disposition=attached_pic",
                            "-of", "json", file.path]),
@@ -321,7 +321,7 @@ enum Converting {
     }
 
     /// A Quick Look thumbnail of the file, saved so the row can show it like a video's thumbnail.
-    static func thumbnail(for file: URL) async -> URL? {
+    @concurrent static func thumbnail(for file: URL) async -> URL? {
         let request = QLThumbnailGenerator.Request(fileAt: file, size: CGSize(width: 256, height: 144),
                                                    scale: 2, representationTypes: .thumbnail)
         guard let image = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request).cgImage else { return nil }

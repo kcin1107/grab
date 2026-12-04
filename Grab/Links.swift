@@ -1,6 +1,6 @@
 import Foundation
 
-enum Links {
+nonisolated enum Links {
     /// Accepts web links and Spotify and Apple Music links only.
     static func validated(_ text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -46,10 +46,10 @@ enum Links {
     }
 }
 
-enum WebPage {
+nonisolated enum WebPage {
     /// Fetches a page as Safari would and returns the JSON inside the script tag that opens with
     /// `scriptTag`, or nil if the page doesn't have one.
-    static func embeddedJSON(at url: URL, scriptTag: String) async throws -> Any? {
+    @concurrent static func embeddedJSON(at url: URL, scriptTag: String) async throws -> Any? {
         var request = URLRequest(url: url)
         request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
                          forHTTPHeaderField: "User-Agent")

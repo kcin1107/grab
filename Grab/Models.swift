@@ -168,7 +168,6 @@ struct DownloadOptions: Equatable, Codable {
 
 // MARK: - Download item
 
-@MainActor
 @Observable
 final class DownloadItem: Identifiable {
     enum State: Equatable {

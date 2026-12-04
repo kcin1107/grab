@@ -2,7 +2,6 @@ import Foundation
 import Synchronization
 
 /// Where Grab's command-line tools live, and how to run them.
-@MainActor
 enum Tools {
     static let searchPaths = ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin", "/usr/bin"]
 
@@ -54,7 +53,7 @@ enum Tools {
 
     // MARK: - Running tools
 
-    struct Output {
+    nonisolated struct Output {
         var status: Int32
         var stdout: Data
         /// The process ran past its timeout and was stopped.
@@ -63,7 +62,7 @@ enum Tools {
 
     /// Collects a process's output and exit without blocking a thread: the pipe is read as data
     /// arrives, and the result is delivered once the process has exited and the pipe has closed.
-    private final class Collector: Sendable {
+    private nonisolated final class Collector: Sendable {
         private struct State {
             var data = Data()
             var pending = 2
@@ -147,7 +146,7 @@ enum Tools {
 /// Lines from a pipe as they arrive. This deliberately avoids `FileHandle.bytes`: two of those
 /// reading at once (yt-dlp's stdout and stderr) block each other, so progress only reached the
 /// app when yt-dlp exited. `readabilityHandler` reads each pipe independently.
-enum PipeLines {
+nonisolated enum PipeLines {
     private final class Buffer: Sendable { let data = Mutex(Data()) }
 
     static func stream(_ handle: FileHandle) -> AsyncStream<String> {

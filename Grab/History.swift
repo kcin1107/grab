@@ -33,7 +33,7 @@ enum History {
             .appendingPathComponent("Grab/history.json")
     }
 
-    @MainActor static func load() -> [DownloadItem] {
+    static func load() -> [DownloadItem] {
         guard let data = try? Data(contentsOf: fileURL),
               let entries = try? JSONDecoder().decode([Entry].self, from: data) else { return [] }
         return entries.map { e in
@@ -66,7 +66,7 @@ enum History {
 
     /// Saves the list. Downloads still running (only when quitting) are saved as paused,
     /// so they come back ready to resume.
-    @MainActor static func save(_ items: [DownloadItem]) {
+    static func save(_ items: [DownloadItem]) {
         let entries = items.prefix(limit).map { item -> Entry in
             let state: String
             var error = item.errorMessage

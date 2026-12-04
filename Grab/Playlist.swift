@@ -16,7 +16,6 @@ struct PlaylistEntry: Identifiable, Equatable {
 }
 
 /// A playlist link waiting for the user to choose what to download.
-@MainActor
 @Observable
 final class PlaylistPick: Identifiable {
     enum Phase: Equatable { case loading, ready, failed(String) }

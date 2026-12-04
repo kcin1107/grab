@@ -2,7 +2,7 @@ import Foundation
 
 /// Streaming services whose links Grab accepts. Their audio is DRM-protected, so Grab reads
 /// the song's details and matches it on YouTube Music.
-enum MusicService: String, Sendable, Codable {
+nonisolated enum MusicService: String, Sendable, Codable {
     case spotify, apple
 
     var name: String {
@@ -15,7 +15,7 @@ enum MusicService: String, Sendable, Codable {
 
 /// A track read from Spotify or Apple Music. The audio is matched on YouTube Music and tagged
 /// with the service's metadata. (Named for Spotify, which came first; history files use it.)
-struct SpotifyTrack: Sendable, Codable {
+nonisolated struct SpotifyTrack: Sendable, Codable {
     var id: String
     var title: String
     var artists: [String]
@@ -35,7 +35,7 @@ struct SpotifyTrack: Sendable, Codable {
     var url: String { link ?? "https://open.spotify.com/track/\(id)" }
 }
 
-enum Spotify {
+nonisolated enum Spotify {
     enum Kind: String { case track, album, playlist }
 
     struct Link {
@@ -83,7 +83,7 @@ enum Spotify {
         return host == "spotify.com" || host.hasSuffix(".spotify.com")
     }
 
-    static func fetch(_ link: Link) async throws -> Collection {
+    @concurrent static func fetch(_ link: Link) async throws -> Collection {
         async let entityTask = embedEntity(link)
         async let coverTask = coverURL(link)
         let entity = try await entityTask
@@ -174,7 +174,7 @@ enum Spotify {
 
 /// Spotify and Apple Music links behind one interface, so downloads, playlists and matching
 /// treat both the same way.
-enum MusicLinks {
+nonisolated enum MusicLinks {
     struct Link {
         let service: MusicService
         let kind: Spotify.Kind

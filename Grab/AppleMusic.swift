@@ -3,7 +3,7 @@ import Foundation
 /// Apple Music links. Songs and albums come from Apple's public catalog (the iTunes Search
 /// API); playlists from the data in their public web page. Like Spotify, the audio itself is
 /// matched on YouTube Music.
-enum AppleMusic {
+nonisolated enum AppleMusic {
     struct Link {
         let kind: Spotify.Kind
         let id: String
@@ -51,7 +51,7 @@ enum AppleMusic {
         }
     }
 
-    static func fetch(_ link: Link) async throws -> Spotify.Collection {
+    @concurrent static func fetch(_ link: Link) async throws -> Spotify.Collection {
         switch link.kind {
         case .track, .album:
             var components = URLComponents(string: "https://itunes.apple.com/lookup")!

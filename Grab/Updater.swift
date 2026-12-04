@@ -6,7 +6,6 @@ import Synchronization
 /// Keeps a private copy of the official yt-dlp macOS build in Application Support and updates it
 /// from GitHub releases. Homebrew's yt-dlp can't update itself, so this is what makes
 /// "always the latest version" possible.
-@MainActor
 @Observable
 final class Updater {
     enum Status: Equatable {
@@ -167,7 +166,7 @@ final class Updater {
 /// Downloads and checks for Grab's tools (yt-dlp, ffmpeg, Deno), made for slow and flaky
 /// connections: progress as it goes, a stalled download gives up instead of hanging, and an
 /// interrupted one (a stall, Stop, quitting Grab) carries on where it stopped next time.
-enum ToolDownloads {
+nonisolated enum ToolDownloads {
     enum Failure: LocalizedError {
         case stalled, tooSlow, didntStart(String)
         var errorDescription: String? {
@@ -190,7 +189,7 @@ enum ToolDownloads {
 
     /// Downloads `url` to a temporary file; `progress` gets bytes so far and the total (0 if unknown).
     /// The whole download is capped at half an hour.
-    static func download(_ url: URL, progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> URL {
+    @concurrent static func download(_ url: URL, progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> URL {
         let limit: TimeInterval = 30 * 60
         let resume = resumeFile(for: url)
         let saved = try? Data(contentsOf: resume)
@@ -237,7 +236,7 @@ enum ToolDownloads {
     }
 
     /// The latest release of a GitHub repository, or nil if the answer isn't a release.
-    static func latestRelease(repo: String) async throws -> GitHubRelease? {
+    @concurrent static func latestRelease(repo: String) async throws -> GitHubRelease? {
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         let (data, _) = try await URLSession.shared.data(for: request)
