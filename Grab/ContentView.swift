@@ -346,11 +346,8 @@ struct ContentView: View {
 
     /// The same command as Downloads > Clear List: removes finished, failed and cancelled rows.
     private var clearListButton: some View {
-        Button {
+        Button("Clear List") {
             withAnimation(reduceMotion ? nil : .smooth) { manager.clearFinished() }
-        } label: {
-            Label("Clear List", systemImage: "clear")
-                .labelStyle(.iconOnly)
         }
         .accessibilityIdentifier("clearListButton")
         .disabled(!manager.hasFinished)

@@ -39,6 +39,7 @@ final class InputBarLayoutUITests: XCTestCase {
         let formatMenu = toolbar.descendants(matching: .any)["formatMenu"]
         assertVisible(formatMenu, in: window)
         assertVisible(toolbar.buttons["submitButton"], in: window)
+        assertVisible(toolbar.buttons["clearListButton"], in: window)
     }
 
     // Widths that fit on a laptop screen: a window wider than its screen puts Download off-screen.
@@ -63,5 +64,6 @@ final class InputBarLayoutUITests: XCTestCase {
         assertVisible(toolbar.searchFields.firstMatch, in: window)
         assertVisible(toolbar.descendants(matching: .any)["formatMenu"], in: window)
         assertVisible(toolbar.buttons["submitButton"], in: window)
+        assertVisible(toolbar.buttons["clearListButton"], in: window)
     }
 }
