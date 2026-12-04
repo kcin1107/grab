@@ -24,14 +24,14 @@ Grab is a SwiftUI app for macOS 26 and later on Apple silicon. It runs yt-dlp, f
 - Main window: `ContentView.swift` (native toolbar with a Clear List text button, link/search input, output format and icon-only submit action; 720-point minimum width keeps all controls visible; download list, drops and paste-to-input), `DownloadRow.swift`, `DownloadSelection.swift` (selection actions, Downloads menu, context menu), `FormatMenu.swift` (Video/Audio choices, advanced options and direct access to Format Settings), `Clip.swift` (time ranges).
 - Sheets and Settings: `PlaylistPickerView.swift`, `SearchResultsView.swift` (editable query and retry), `ConvertSheet.swift`, `SettingsView.swift` (native tabs with pane-specific sizing), `FileRequests.swift` (one SwiftUI file dialog driven by the model).
 - Downloads: `DownloadManager.swift` (the queue), `YtDlp.swift` (arguments and output parsing), `PostProcessing.swift` (cover art, chapters), `Organizing.swift` (file and folder names), `History.swift`, `Models.swift`.
-- Sources of links: `Links.swift`, `Search.swift` (YouTube and YouTube Music), `Playlist.swift`, `Spotify.swift`, `AppleMusic.swift`.
+- Sources of links: `Links.swift` (text files are read for links off the main actor), `Search.swift` (YouTube and YouTube Music), `Playlist.swift`, `Spotify.swift`, `AppleMusic.swift`.
 - Conversion: `Converting.swift` (local files through ffmpeg).
 - Tools: `Tools.swift` (finding and running tools without blocking), `Updater.swift` (yt-dlp), `HelperToolsUpdater.swift` (ffmpeg, ffprobe, Deno), `CodeSignature.swift`.
 - `MacPlatform.swift`: the only AppKit use besides the quit prompt (Show in Finder, Dock badge, pasteboard, beep, file icons, opening files).
 
 ## Security
 
-Every yt-dlp run gets `--ignore-config --no-plugin-dirs`. Tool downloads are checked by SHA-256, and ffmpeg, ffprobe and Deno also by their Developer ID team. File operations only act on paths inside the download folder. Grab never reads browser cookies.
+Every yt-dlp run gets `--ignore-config --no-plugin-dirs`. Tool downloads are checked by SHA-256, and ffmpeg, ffprobe and Deno also by their Developer ID team; both checks run off the main actor. File operations only act on paths inside the download folder. Grab never reads browser cookies.
 
 ## CI
 

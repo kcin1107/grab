@@ -3,8 +3,9 @@ import Security
 
 /// Checks that a downloaded binary is signed with an Apple-issued Developer ID from the expected team.
 /// A matching checksum only proves the file wasn't corrupted in transit; this proves who built it.
+/// Strict validation hashes the whole binary, so it runs off the main actor.
 nonisolated enum CodeSignature {
-    static func isSigned(_ url: URL, byTeam team: String) -> Bool {
+    @concurrent static func isSigned(_ url: URL, byTeam team: String) async -> Bool {
         var code: SecStaticCode?
         guard SecStaticCodeCreateWithPath(url as CFURL, [], &code) == errSecSuccess, let code else { return false }
         var requirement: SecRequirement?
