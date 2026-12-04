@@ -24,3 +24,12 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=macOS' \
             CODE_SIGNING_ALLOWED=NO
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Grab.xcodeproj \
+            -scheme Grab \
+            -destination 'platform=macOS,arch=arm64' \
+            -only-testing:GrabTests \
+            CODE_SIGNING_ALLOWED=NO
