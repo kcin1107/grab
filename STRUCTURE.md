@@ -6,7 +6,7 @@ Grab is a SwiftUI app for macOS 26 and later on Apple silicon. It runs yt-dlp, f
 
 - `Grab.xcodeproj`: one app target `Grab` (bundle ID `com.nickringelmann.grab`), a unit test target `GrabTests` and a UI test target `GrabUITests`, all in the shared scheme `Grab`. The app uses one synchronized `Grab` group, including its resources, and each test target has its own synchronized group, so new files are picked up without editing the project.
 - Build settings: Swift 6 language mode with approachable concurrency (`SWIFT_APPROACHABLE_CONCURRENCY`) in every target and main-actor isolation by default (`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`) in the app target, so types that run off the main actor are marked `nonisolated` and heavy async work `@concurrent`; `MACOSX_DEPLOYMENT_TARGET = 26.0`, `ARCHS = arm64`, hardened runtime, no app sandbox (Grab has to run yt-dlp and ffmpeg), team `56JJ9GRL32`. Xcode builds are signed ad hoc; releases are signed with Developer ID by `build-app.sh --sign`.
-- Version: `MARKETING_VERSION = 1.0.2` and `CURRENT_PROJECT_VERSION = 3` in the target's build settings; `Grab/Resources/Info.plist` reads them.
+- Version: `MARKETING_VERSION = 1.0.3` and `CURRENT_PROJECT_VERSION = 4` in the target's build settings; `Grab/Resources/Info.plist` reads them.
 - No package dependencies.
 
 ## Folders
