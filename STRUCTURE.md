@@ -13,14 +13,14 @@ Grab is a SwiftUI app for macOS 26 and later on Apple silicon. It runs yt-dlp, f
 
 - `Grab`: the app.
 - `Grab/Resources`: `Info.plist`, `AppIcon.icon` (Icon Composer, three glass layers) and `Localizable.xcstrings` (English plus de, es, fr, it, ja, ko, nl, pt-BR, zh-Hans).
-- `GrabTests`: Swift Testing unit tests for links, yt-dlp arguments and output parsing, path containment, file naming and search-session resets.
+- `GrabTests`: Swift Testing unit tests for links, clip ranges, yt-dlp arguments and output parsing, path containment, file naming and search-session resets.
 - `GrabUITests`: XCUITest checks toolbar layout at several widths and paste-to-input behavior.
 - `scripts`: `build-app.sh` (Release build into `build/Grab.app`; `--sign "<identity>"` signs it with a Developer ID, `--install` copies it to `/Applications`), `notarize.sh` (notarizes and staples `build/Grab.app`, then zips it as `build/Grab.zip`) and `update-strings.sh` (syncs the string catalog with the code).
 - `docs/icon.png`: the rendered icon for the README. After changing the icon, refresh it from a build: `sips -s format png -z 512 512 build/Grab.app/Contents/Resources/AppIcon.icns --out docs/icon.png`.
 
 ## Sources
 
-- App and state: `GrabApp.swift` (SwiftUI scenes, menus and ownership of `AppModel` through `@State`), `AppDelegate.swift` (a weak queue reference for the macOS quit prompt and termination cleanup, plus debug-only UI test window sizing), `AppModel.swift` (owns the queue and the updaters; starts them once when the main view appears), `Prefs.swift` (settings keys).
+- App and state: `GrabApp.swift` (SwiftUI scenes, menus and ownership of `AppModel` through `@State`), `AppDelegate.swift` (a weak queue reference for the macOS quit prompt and termination cleanup, plus debug-only UI test window sizing), `AppModel.swift` (owns the queue and the updaters; starts them once when the main view appears, but not while hosting unit tests), `Prefs.swift` (settings keys).
 - Main window: `ContentView.swift` (native toolbar with link/search input, output format and icon-only submit action; 720-point minimum width keeps all controls visible; download list, drops and paste-to-input), `DownloadRow.swift`, `DownloadSelection.swift` (selection actions, Downloads menu, context menu), `FormatMenu.swift` (Video/Audio choices, advanced options and direct access to Format Settings), `Clip.swift` (time ranges).
 - Sheets and Settings: `PlaylistPickerView.swift`, `SearchResultsView.swift` (editable query and retry), `ConvertSheet.swift`, `SettingsView.swift` (native tabs with pane-specific sizing), `FileRequests.swift` (one SwiftUI file dialog driven by the model).
 - Downloads: `DownloadManager.swift` (the queue), `YtDlp.swift` (arguments and output parsing), `PostProcessing.swift` (cover art, chapters), `Organizing.swift` (file and folder names), `History.swift`, `Models.swift`.
@@ -35,7 +35,7 @@ Every yt-dlp run gets `--ignore-config --no-plugin-dirs`. Tool downloads are che
 
 ## CI
 
-`.github/workflows/xcode-build-analyze.yml` builds and analyzes the `Grab` scheme (Debug, unsigned) on pushes and pull requests to `main`.
+`.github/workflows/xcode-build-analyze.yml` builds and analyzes the `Grab` scheme (Debug, unsigned) on pushes and pull requests to `main`, then runs the `GrabTests` unit tests (also unsigned). The UI tests only run locally.
 
 ## Releases
 
