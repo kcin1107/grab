@@ -76,7 +76,7 @@ struct DownloadContextMenu: View {
             Button("Remove from List", role: .destructive, action: selection.remove)
             Divider()
         }
-        Button("Clear Finished") { withAnimation { selection.manager.clearFinished() } }
+        Button("Clear List") { withAnimation { selection.manager.clearFinished() } }
             .disabled(!selection.manager.hasFinished)
     }
 }
@@ -116,7 +116,7 @@ struct DownloadCommands: Commands {
                 .keyboardShortcut(.delete, modifiers: .command)
                 .disabled(!(selection?.canRemove ?? false))
             Divider()
-            Button("Clear Finished") { withAnimation { manager.clearFinished() } }
+            Button("Clear List") { withAnimation { manager.clearFinished() } }
                 .disabled(!manager.hasFinished)
         }
     }

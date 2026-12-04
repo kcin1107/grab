@@ -44,6 +44,9 @@ struct ContentView: View {
             }
         }
         .toolbar {
+            ToolbarItem(placement: .navigation) {
+                clearListButton
+            }
             ToolbarItem(placement: .primaryAction) {
                 FormatMenu()
                     .disabled(false)
@@ -339,6 +342,16 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .disabled(!(isValid || isSearch))
         .help(isSearch ? String(localized: "Search YouTube") : String(localized: "Download"))
+    }
+
+    /// The same command as Downloads > Clear List: removes finished, failed and cancelled rows.
+    private var clearListButton: some View {
+        Button("Clear List") {
+            withAnimation(reduceMotion ? nil : .smooth) { manager.clearFinished() }
+        }
+        .accessibilityIdentifier("clearListButton")
+        .disabled(!manager.hasFinished)
+        .help("Remove finished, failed and cancelled downloads from the list")
     }
 }
 
