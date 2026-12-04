@@ -4,7 +4,7 @@
 
 A small Mac app for [yt-dlp](https://github.com/yt-dlp/yt-dlp). Paste a link, press Return, done.
 
-Current version: 1.0.1 (build 2).
+Current version: 1.0.2 (build 3).
 
 - Video up to 4K or audio only (M4A, MP3, Opus, FLAC, WAV)
 - Playlists, search, Spotify and Apple Music links
