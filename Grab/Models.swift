@@ -258,7 +258,7 @@ final class DownloadItem: Identifiable {
         if present != fileIsPresent { fileIsPresent = present }
     }
 
-    /// Finished, failed or cancelled: what "Clear Finished" removes. Paused downloads stay.
+    /// Finished, failed or cancelled: what "Clear List" removes. Paused downloads stay.
     var isDone: Bool {
         state == .finished || state == .failed || state == .cancelled
     }

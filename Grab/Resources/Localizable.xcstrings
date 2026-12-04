@@ -3165,60 +3165,60 @@
         }
       }
     },
-    "Clear Finished" : {
+    "Clear List" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fertige entfernen"
+            "value" : "Liste leeren"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Borrar terminadas"
+            "value" : "Borrar lista"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer les terminés"
+            "value" : "Effacer la liste"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rimuovi completati"
+            "value" : "Svuota lista"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完了済みを消去"
+            "value" : "リストを消去"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "완료된 항목 지우기"
+            "value" : "목록 지우기"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wis voltooide"
+            "value" : "Wis lijst"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limpar concluídos"
+            "value" : "Limpar lista"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清除已完成"
+            "value" : "清除列表"
           }
         }
       }
@@ -10720,6 +10720,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在读取播放列表…"
+          }
+        }
+      }
+    },
+    "Remove finished, failed and cancelled downloads from the list" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertige, fehlgeschlagene und abgebrochene Downloads aus der Liste entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de la lista las descargas terminadas, fallidas y canceladas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer de la liste les téléchargements terminés, échoués et annulés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi dalla lista i download completati, non riusciti e annullati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了、失敗、キャンセルしたダウンロードをリストから削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료, 실패 및 취소된 다운로드를 목록에서 제거"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder voltooide, mislukte en geannuleerde downloads uit de lijst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover da lista os downloads concluídos, com falha e cancelados"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从列表中移除已完成、失败和已取消的下载"
           }
         }
       }
