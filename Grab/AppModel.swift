@@ -12,9 +12,11 @@ final class AppModel {
     @ObservationIgnored private var toolsWatcher: Task<Void, Never>?
 
     /// Starts the automatic update checks and lets queued downloads start once first-run setup of
-    /// yt-dlp, ffmpeg and Deno has finished.
+    /// yt-dlp, ffmpeg and Deno has finished. Skipped while Grab hosts unit tests, so a test run
+    /// doesn't download tools.
     func start() {
-        guard toolsWatcher == nil else { return }
+        guard toolsWatcher == nil,
+              ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         let busy = Observations { [updater, toolsUpdater] in updater.isBusy || toolsUpdater.isBusy }
         toolsWatcher = Task { [manager] in
             for await busy in busy {
